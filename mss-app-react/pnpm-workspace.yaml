@@ -2,5 +2,5 @@ packages:
   - '.'
 allowBuilds:
   esbuild: false
-nodeVersion: 26.12.1
+nodeVersion: 26.13.1
 dedupeDirectDeps: true

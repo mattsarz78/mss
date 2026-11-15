@@ -13,7 +13,7 @@ export interface RawGameResult {
   coveragenotes: string | null;
   ppv: string | null;
   mediaindicator: string | null;
-  timewithoffset: Temporal.Instant | null;
+  timewithoffset: Date | Temporal.Instant | null;
   tvtype?: string | null;
   conference?: string | null;
 }
@@ -37,6 +37,11 @@ export interface SeasonMetadata {
   hasNoTVGames?: boolean;
   flexScheduleLink?: string | null;
 }
+
+export const toIsoString = (value: Date | Temporal.Instant | null): string => {
+  if (!value) return '';
+  return value instanceof Date ? value.toISOString() : value.toString();
+};
 
 /**
  * Transform raw TV game results into formatted GraphQL response
@@ -75,7 +80,7 @@ export const transformTvGamesResponse = async (
     coverageNotes: batch.get(`${result.coveragenotes ?? ''}::${season}`) ?? '',
     ppv: batch.get(`${result.ppv ?? ''}::${season}`) ?? '',
     mediaIndicator: result.mediaindicator ?? '',
-    timeWithOffset: result.timewithoffset ? result.timewithoffset.toString() : ''
+    timeWithOffset: toIsoString(result.timewithoffset)
   }));
 
   // Build response with season metadata

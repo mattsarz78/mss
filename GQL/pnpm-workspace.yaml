@@ -11,6 +11,12 @@ allowBuilds:
 
 dedupeDirectDeps: true
 
-nodeVersion: 26.12.1
+nodeVersion: 26.13.1
 
 ignoreWorkspaceRootCheck: true
+
+permissions:
+  '@prisma/orm-postgres':
+    skills: false
+  prisma:
+    skills: false

@@ -1,7 +1,7 @@
 import { useNoTvSchedule } from '#hooks/index.mjs';
 import styles from '#noTv/NoTvGames.module.css';
 import NoTvGamesTable from '#noTv/NoTvGamesTable.tsx';
-import { DateTime } from 'luxon';
+import { getDateForGame } from '#utils/index.mjs';
 import React, { useState } from 'react';
 
 interface NoTvGamesProps {
@@ -58,8 +58,7 @@ const NoTvGames: React.FC<NoTvGamesProps> = ({ week, year }) => {
                 const filteredGames =
                   noTvGamesResults?.noTvGames?.filter(
                     (x: { timeWithOffset?: string }) =>
-                      x.timeWithOffset &&
-                      DateTime.fromISO(x.timeWithOffset).setZone('America/New_York').toISODate() === noTVDate
+                      x.timeWithOffset && getDateForGame(x.timeWithOffset) === noTVDate
                   ) || [];
 
                 return <NoTvGamesTable key={index} noTvDate={noTVDate} noTvGamesForDate={filteredGames} />;

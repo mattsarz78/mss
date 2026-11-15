@@ -6,6 +6,7 @@ import contractData from '#staticData/contractData.json' with { type: 'json' };
 import { BadRequestError, handleError } from '#utils/errorHandler.mjs';
 import { formatNetworkBatch } from '#utils/image.mjs';
 import { splitBy, splitComma } from '#utils/string.mjs';
+import { toIsoString } from '#utils/tvGamesTransform.mts';
 
 export interface ConferenceGamesArgs {
   input: ConferenceGamesInput;
@@ -80,7 +81,7 @@ export const conferenceGames = async (
       visitingTeam: splitComma(conferenceGame.visitingteam ?? ''),
       homeTeam: splitComma(conferenceGame.hometeam ?? ''),
       location: conferenceGame.location ?? '',
-      timeWithOffset: conferenceGame.timewithoffset ? conferenceGame.timewithoffset.toString() : '',
+      timeWithOffset: toIsoString(conferenceGame.timewithoffset),
       mediaIndicator: conferenceGame.mediaindicator ?? '',
       network: batch.get(`${conferenceGame.networkjpg ?? ''}::${input.season}`) ?? '',
       tvtype: conferenceGame.tvtype ?? '',

@@ -5,6 +5,7 @@ export {
   formatWeekday,
   getDateForGame,
   getTodayEastern,
+  parseDateTime,
   parseISO,
   toEasternISO,
   toISO,

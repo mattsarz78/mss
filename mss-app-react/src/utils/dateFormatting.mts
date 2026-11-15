@@ -16,6 +16,11 @@ const weekdayFormatter = new Intl.DateTimeFormat('en-US', {
 });
 const timeFormatter = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', hour12: true });
 
+export const parseDateTime = (value: string): DateTime => {
+  const isoDateTime = DateTime.fromISO(value);
+  return isoDateTime.isValid ? isoDateTime : DateTime.fromJSDate(new Date(value));
+};
+
 /**
  * Parse a date string, handling ISO date format specially to avoid UTC offset issues
  * ISO date strings (YYYY-MM-DD) are parsed as local dates, not UTC
@@ -56,7 +61,7 @@ export const formatWeekday = (date: Date | string): string => {
  * REQUIRES LUXON for timezone conversion to check if it's midnight ET
  */
 export const formatTime = (timeWithOffset: string): string => {
-  const dt = DateTime.fromISO(timeWithOffset);
+  const dt = parseDateTime(timeWithOffset);
   const easternTime = dt.setZone('America/New_York');
   if (easternTime.toFormat('t') === '12:00 AM') return 'TBA';
 
@@ -71,7 +76,7 @@ export const formatTime = (timeWithOffset: string): string => {
  * REQUIRES LUXON for accurate timezone handling
  */
 export const formatGameDateTime = (isoString: string) => {
-  const dt = DateTime.fromISO(isoString);
+  const dt = parseDateTime(isoString);
   const eastern = dt.setZone('America/New_York');
   const isMidnight = eastern.toFormat('t') === '12:00 AM';
   const timeSource = isMidnight ? eastern : dt.toLocal();
@@ -85,7 +90,7 @@ export const formatGameDateTime = (isoString: string) => {
  * REQUIRES LUXON for accurate timezone conversion
  */
 export const getDateForGame = (isoString: string): string => {
-  const dt = DateTime.fromISO(isoString);
+  const dt = parseDateTime(isoString);
   const eastern = dt.setZone('America/New_York');
   return (eastern.toFormat('t') === '12:00 AM' ? eastern.toISODate() : dt.toLocal().toISODate()) ?? '';
 };
@@ -126,5 +131,5 @@ export const getTodayEastern = (): string => {
  * REQUIRES LUXON for accurate timezone conversion
  */
 export const toEasternISO = (isoString: string): string => {
-  return DateTime.fromISO(isoString).setZone('America/New_York').toISO() ?? '';
+  return parseDateTime(isoString).setZone('America/New_York').toISO() ?? '';
 };

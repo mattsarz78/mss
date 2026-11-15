@@ -1,7 +1,6 @@
 import type { TvGame } from '#/graphQl.mjs';
 import type { WeekTextTableHandle } from '#text/index.tsx';
-import { formatGame, formatTime } from '#utils/index.mjs';
-import { DateTime } from 'luxon';
+import { formatGame, formatTime, parseDateTime } from '#utils/index.mjs';
 import React, { forwardRef, useEffect, useImperativeHandle, useState } from 'react';
 import styles from './WeekTextTable.module.css';
 
@@ -106,11 +105,12 @@ const WeekTextTable = forwardRef<WeekTextTableHandle, WeekTextTableProps>(
                     {formatTime(tvGame.timeWithOffset!) === 'TBA' ? (
                       <>
                         <span />
-                        {DateTime.fromISO(tvGame.timeWithOffset!).setZone('America/New_York').toFormat('MM/dd/yyyy') +
-                          ' TBA'}
+                        {parseDateTime(tvGame.timeWithOffset!)
+                          .setZone('America/New_York')
+                          .toFormat('MM/dd/yyyy') + ' TBA'}
                       </>
                     ) : (
-                      <>{DateTime.fromISO(tvGame.timeWithOffset!).toLocal().toFormat('MM/dd/yyyy t')}</>
+                      <>{parseDateTime(tvGame.timeWithOffset!).toLocal().toFormat('MM/dd/yyyy t')}</>
                     )}
                   </td>
                 </tr>

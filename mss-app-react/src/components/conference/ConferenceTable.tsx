@@ -1,6 +1,5 @@
 import type { ConferenceGame } from '#/graphQl.mjs';
-import { sanitizeHtml, formatGame, formatTime } from '#utils/index.mjs';
-import { DateTime } from 'luxon';
+import { formatGameDateTime, sanitizeHtml, formatGame, formatTime } from '#utils/index.mjs';
 import React, { useMemo } from 'react';
 import styles from './ConferenceTable.module.css';
 
@@ -10,24 +9,16 @@ interface ConferenceTableProps {
 }
 
 const ConferenceTable: React.FC<ConferenceTableProps> = ({ games }) => {
-  // Helper to determine the local or regional datetime source
-  const getTimeSource = (timeWithOffset: string) => {
-    const eastern = DateTime.fromISO(timeWithOffset).setZone('America/New_York');
-    return eastern.toFormat('t') === '12:00 AM' ? eastern : DateTime.fromISO(timeWithOffset).toLocal();
-  };
-
   // Replicating Vue's computed mapping with useMemo
   const formattedGames = useMemo(() => {
     if (!games) return [];
 
     return games.map((game) => {
-      const timeSource = getTimeSource(game.timeWithOffset);
       return {
         ...game,
         formattedNetwork: game.network ?? '',
         formattedTime: {
-          day: timeSource.toFormat('cccc'),
-          date: timeSource.toFormat('LL/dd'),
+          ...formatGameDateTime(game.timeWithOffset),
           time: formatTime(game.timeWithOffset)
         }
       };
