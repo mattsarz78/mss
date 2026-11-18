@@ -25,26 +25,37 @@ export class CommonService implements ICommonService {
     this.client = client;
   }
 
-  private toPgDateString(date: Date): Temporal.Instant {
-    return Temporal.Instant.fromEpochMilliseconds(date.getTime());
-  }
-
   public async getDailyTvGames(request: GetDailyTvGamesRequest): Promise<RawGameResult[]> {
     try {
-      // 1. Dynamically select the model based on sport
-      const model =
-        request.sport === 'football'
-          ? this.client.orm.mattsarzsports.football
-          : this.client.orm.mattsarzsports.basketball;
+      if (request.sport === 'football') {
+        return await this.client.orm.mattsarzsports.football
+          .where((row) => row.mediaindicator.in(['T', 'W']))
+          .where((row) => row.time.gte(request.startDate))
+          .where((row) => row.time.lte(request.endDate))
+          .orderBy((row) => row.timewithoffset.asc())
+          .orderBy((row) => row.listorder.asc())
+          .select(
+            'gametitle',
+            'visitingteam',
+            'hometeam',
+            'location',
+            'timewithoffset',
+            'mediaindicator',
+            'network',
+            'networkjpg',
+            'coveragenotes',
+            'ppv',
+            'tvtype',
+            'conference',
+            'season'
+          )
+          .all();
+      }
 
-      const startInstant = this.toPgDateString(request.startDate);
-      const endInstant = this.toPgDateString(request.endDate);
-
-      // 2. Chain conditions and execute
-      return await model
+      return await this.client.orm.mattsarzsports.basketball
         .where((row) => row.mediaindicator.in(['T', 'W']))
-        .where((row) => row.time.gte(startInstant))
-        .where((row) => row.time.lte(endInstant))
+        .where((row) => row.time.gte(request.startDate))
+        .where((row) => row.time.lte(request.endDate))
         .orderBy((row) => row.timewithoffset.asc())
         .orderBy((row) => row.listorder.asc())
         .select(
@@ -70,12 +81,32 @@ export class CommonService implements ICommonService {
 
   public async getTvGames(request: TvGamesInput): Promise<RawGameResult[]> {
     try {
-      const model =
-        request.sport === 'football'
-          ? this.client.orm.mattsarzsports.football
-          : this.client.orm.mattsarzsports.basketball;
+      if (request.sport === 'football') {
+        return await this.client.orm.mattsarzsports.football
+          .where((row) => row.mediaindicator.in(['T', 'W']))
+          .where((row) => row.season.eq(request.season))
+          .where((row) => row.week.eq(request.week))
+          .orderBy((row) => row.timewithoffset.asc())
+          .orderBy((row) => row.listorder.asc())
+          .select(
+            'gametitle',
+            'visitingteam',
+            'hometeam',
+            'location',
+            'timewithoffset',
+            'mediaindicator',
+            'network',
+            'networkjpg',
+            'coveragenotes',
+            'ppv',
+            'tvtype',
+            'conference',
+            'season'
+          )
+          .all();
+      }
 
-      return await model
+      return await this.client.orm.mattsarzsports.basketball
         .where((row) => row.mediaindicator.in(['T', 'W']))
         .where((row) => row.season.eq(request.season))
         .where((row) => row.week.eq(request.week))
@@ -93,7 +124,8 @@ export class CommonService implements ICommonService {
           'coveragenotes',
           'ppv',
           'tvtype',
-          'conference'
+          'conference',
+          'season'
         )
         .all();
     } catch (error) {

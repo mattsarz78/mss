@@ -21,7 +21,7 @@ export interface ConferenceGame {
   visitingteam: string | null;
   hometeam: string | null;
   location: string | null;
-  timewithoffset: Temporal.Instant | null;
+  timewithoffset: Date | null;
   mediaindicator: string | null;
   networkjpg: string | null;
   tvtype: string | null;
