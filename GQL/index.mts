@@ -16,8 +16,8 @@ import dotenvx from '@dotenvx/dotenvx';
 import { GraphQLFileLoader } from '@graphql-tools/graphql-file-loader';
 import { loadSchemaSync } from '@graphql-tools/load';
 import { mergeResolvers, mergeTypeDefs } from '@graphql-tools/merge';
-import { contractFromJson } from '@prisma/orm-postgres/static';
 import postgres from '@prisma/orm-postgres/runtime';
+import { contractFromJson } from '@prisma/orm-postgres/static';
 import bodyParser from 'body-parser';
 import compression from 'compression';
 import cors from 'cors';
@@ -117,7 +117,7 @@ const startServer = async () => {
     resolvers,
     introspection: NODE_ENV !== 'production',
     plugins: [ApolloServerPluginDrainHttpServer({ httpServer }), ApolloServerPluginCacheControlDisabled()],
-    hideSchemaDetailsFromClientErrors: true,
+    validationOptions: { hideSuggestions: true },
     persistedQueries: false,
     cache: 'bounded'
   });

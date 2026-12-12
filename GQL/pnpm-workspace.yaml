@@ -11,7 +11,7 @@ allowBuilds:
 
 dedupeDirectDeps: true
 
-nodeVersion: 26.13.1
+nodeVersion: 26.14.0
 
 ignoreWorkspaceRootCheck: true
 

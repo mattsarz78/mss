@@ -2,5 +2,5 @@ packages:
   # include packages in subfolders (change as required)
   - 'apps/**'
   - 'packages/**'
-nodeVersion: 26.13.1
+nodeVersion: 26.14.0
 dedupeDirectDeps: true
