@@ -28,6 +28,7 @@ const WeekGamesTable: React.FC<WeekGamesTableProps> = ({
 
   // Evaluate dynamic header showing condition
   const shouldShowPpvHeader = !isBowlWeek && !isMbkPostseason && showPpvColumn;
+  const rowKeyOccurrences = new Map<string, number>();
 
   return (
     <div>
@@ -44,7 +45,10 @@ const WeekGamesTable: React.FC<WeekGamesTableProps> = ({
         </thead>
         <tbody>
           {tvGamesForDate.map((tvGame) => {
-            const rowKey = `${tvGame.homeTeam}-${tvGame.timeWithOffset}`;
+            const gameKey = JSON.stringify(tvGame);
+            const occurrence = rowKeyOccurrences.get(gameKey) ?? 0;
+            rowKeyOccurrences.set(gameKey, occurrence + 1);
+            const rowKey = `${gameKey}-${occurrence}`;
             const isWeb = tvGame.mediaIndicator === 'W';
 
             const classNames = [];
