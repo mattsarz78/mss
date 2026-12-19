@@ -32,10 +32,11 @@ const WeekGamesTable: React.FC<WeekGamesTableProps> = ({
 
   return (
     <div>
-      <h3>
+      <h2 className={styles.dateHeading}>
         <time dateTime={weekDate}>{formattedDate}</time>
-      </h3>
+      </h2>
       <table className={styles.noTVTable}>
+        <caption className={styles.caption}>Television schedule for {formattedDate}</caption>
         <thead>
           <tr className={styles.header}>
             <th scope="col">Game</th>

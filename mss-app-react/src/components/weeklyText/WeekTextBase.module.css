@@ -6,6 +6,10 @@
   padding-top: 130px;
 }
 
+.dailyMainContainer {
+  padding-top: 130px;
+}
+
 @media only screen and (max-width: 640px) {
   .directions {
     margin-top: 6px;
@@ -13,5 +17,9 @@
 
   .mainContainer {
     padding-top: 100px;
+  }
+
+  .dailyMainContainer {
+    padding-top: 70px;
   }
 }

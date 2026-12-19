@@ -42,12 +42,24 @@
   flex-direction: column;
 }
 
+.navList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
 .flexRow {
   display: block;
 }
 
 .mainContainer {
   padding-top: 40px;
+}
+
+.title {
+  margin: 1em 0 0;
+  font-size: 1em;
+  font-weight: normal;
 }
 
 @media only screen and (max-width: 640px) {

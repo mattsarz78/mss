@@ -51,32 +51,31 @@ const DailyTvGamesInner: React.FC = () => {
       {/* Main Content Layout Block */}
       {dailyTvGameResult && (
         <>
-          <nav role="navigation" className={`${styles.navbar} DONTPrint`}>
+          <nav aria-label="Daily schedule navigation" className={`${styles.navbar} DONTPrint`}>
             <div className={styles.container}>
-              <div className={styles.flexContainer}>
-                <div className={styles.flexRow}>
+              <ul className={`${styles.flexContainer} ${styles.navList}`}>
+                <li className={styles.flexRow}>
                   <Link to="/">Home</Link>
-                </div>
+                </li>
                 {season && (
-                  <div className={styles.flexRow}>
+                  <li className={styles.flexRow}>
                     <Link to={`/season/${sport}/${season}`}>Season Home</Link>
-                  </div>
+                  </li>
                 )}
-              </div>
+              </ul>
 
-              <div className={styles.flexContainer}>
+              <ul className={`${styles.flexContainer} ${styles.navList}`}>
                 {dailyTvGameResult.dailyTvGames?.flexScheduleLink && (
-                  <div className={styles.flexRow}>
+                  <li className={styles.flexRow}>
                     <Link to={`/tv-windows/${season}`} target="_blank" rel="noopener">
                       Available TV Windows
                     </Link>
-                  </div>
+                  </li>
                 )}
-                <div className={styles.flexRow}>
+                <li className={styles.flexRow}>
                   <Link to={`/schedule/${sport}/daily/text`}>Customizable Text-Only Page</Link>
-                </div>
-                <br />
-              </div>
+                </li>
+              </ul>
 
               <div className={styles.filters}>
                 <button

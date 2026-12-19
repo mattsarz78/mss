@@ -55,39 +55,47 @@ const ArchiveView: React.FC = () => {
     <>
       <main ref={mainRef} className={styles.main}>
         <div>
+          <h1 className={styles.visuallyHidden}>{title}</h1>
           <div className={styles.links}>
-            <Link to="/">Home</Link>
-            <br />
-            <br />
-            {fbSeasons.map((season, index) => (
-              <div key={index}>
-                <Link to={`/season/football/${season}`}> {season} Football </Link>
-                <br />
-                <Link to={`/season/basketball/${mbkSeasons[index]}`}>{mbkSeasons[index]} Men&apos;s Basketball</Link>
-                <br />
-              </div>
-            ))}
-            <br />
-            <Link to="/season/football/2021s"> 2021 Football - Spring FCS only </Link>
-            <br />
-            <Link to="/season/football/2020r"> 2020 Football - Revised </Link>
-            <br />
-            <Link to="/season/football/2020"> 2020 Football - Pre-Conference Only Announcements </Link>
-            <br />
-            <Link to="/season/basketball/2020-21"> 2020-21 Men&apos;s Basketball </Link>
-            <br />
-            <br />
-            {footballSeasons.map((season, index) => (
-              <div key={index}>
-                <Link to={`/season/football/${season}`}> {season} Football </Link>
-                <br />
-                <Link to={`/season/basketball/${basketballSeasons[index]}`}>
-                  {basketballSeasons[index]} Men&apos;s Basketball
-                </Link>
-                <br />
-                <br />
-              </div>
-            ))}
+            <nav aria-label="Archived season links">
+              <ul className={styles.list}>
+                <li className={styles.homeListItem}>
+                  <Link to="/">Home</Link>
+                </li>
+                {fbSeasons.map((season, index) => (
+                  <li className={styles.pairedListItem} key={season}>
+                    <Link className={styles.pairLink} to={`/season/football/${season}`}>
+                      {season} Football
+                    </Link>
+                    <Link className={styles.pairLink} to={`/season/basketball/${mbkSeasons[index]}`}>
+                      {mbkSeasons[index]} Men&apos;s Basketball
+                    </Link>
+                  </li>
+                ))}
+                <li>
+                  <Link to="/season/football/2021s">2021 Football - Spring FCS only</Link>
+                </li>
+                <li>
+                  <Link to="/season/football/2020r">2020 Football - Revised</Link>
+                </li>
+                <li>
+                  <Link to="/season/football/2020">2020 Football - Pre-Conference Only Announcements</Link>
+                </li>
+                <li className={styles.beforePairs}>
+                  <Link to="/season/basketball/2020-21">2020-21 Men&apos;s Basketball</Link>
+                </li>
+                {footballSeasons.map((season, index) => (
+                  <li className={styles.pairedListItem} key={season}>
+                    <Link className={styles.pairLink} to={`/season/football/${season}`}>
+                      {season} Football
+                    </Link>
+                    <Link className={styles.pairLink} to={`/season/basketball/${basketballSeasons[index]}`}>
+                      {basketballSeasons[index]} Men&apos;s Basketball
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
           </div>
         </div>
 

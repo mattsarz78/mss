@@ -25,7 +25,19 @@
   box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
   display: block;
   align-items: center;
-  height: 119.5px;
+  box-sizing: border-box;
+}
+
+.navbarHeight {
+  height: 140px;
+}
+
+.mbkHeight {
+  height: 69.5px;
+}
+
+.bowlHeight {
+  height: 83.5px;
 }
 
 .pad {
@@ -55,6 +67,29 @@
   flex-direction: column;
 }
 
+.navList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.primaryNavList.navList {
+  margin-bottom: 16px;
+}
+
+.weekNavRow.navList {
+  margin-bottom: 16px;
+}
+
+.navList,
+.flexContainerRow {
+  flex-wrap: nowrap;
+}
+
+.navList li {
+  white-space: nowrap;
+}
+
 .flexContainerRow {
   display: flex;
   flex-direction: row;
@@ -76,8 +111,26 @@
 }
 
 @media only screen and (max-width: 640px) {
+  .mbkHeight,
+  .bowlHeight {
+    height: 39.5px;
+  }
+
+  .navbarHeight {
+    height: 88px;
+  }
+
+  .primaryNavList.navList {
+    margin-bottom: 8px;
+  }
+
+  .weekNavRow.navList {
+    margin-bottom: 8px;
+  }
+
   .flexContainer {
     flex-direction: row;
+    flex-wrap: nowrap;
     padding-bottom: 4px;
   }
 
@@ -94,7 +147,6 @@
   }
 
   .navbar {
-    height: 70px;
     padding: 10px 3px;
   }
 

@@ -1,3 +1,37 @@
+ .list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+ .pairLink {
+   display: block;
+ }
+
+ .homeListItem {
+   margin-bottom: 12px;
+ }
+
+ .pairedListItem {
+   margin-bottom: 12px;
+ }
+
+ .beforePairs {
+   margin-bottom: 12px;
+ }
+
 @media all and (min-width: 641px) {
   .links {
     width: 45%;

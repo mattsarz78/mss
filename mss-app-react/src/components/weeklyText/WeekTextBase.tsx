@@ -10,14 +10,15 @@ interface WeekTextBaseProps {
   isMbkPostseason: boolean;
   showPpvColumn: boolean;
   season: string;
+  isDaily?: boolean;
 }
 
 const WeekTextBase = forwardRef<WeekTextTableHandle, WeekTextBaseProps>(
-  ({ tvGames, isBowlWeek, isMbkPostseason, showPpvColumn, season }, ref) => {
+  ({ tvGames, isBowlWeek, isMbkPostseason, showPpvColumn, season, isDaily = false }, ref) => {
     const mainRef = useResetAdsenseHeight();
 
     return (
-      <main ref={mainRef} className={styles.mainContainer}>
+      <main ref={mainRef} className={isDaily ? styles.dailyMainContainer : styles.mainContainer}>
         <p id="Directions" className={`${styles.directions} DONTPrint`}>
           All start times displayed are based on your device&apos;s location. If you have trouble selecting &amp;
           printing games, please try selecting games, changing your print settings to &quot;Print to PDF&quot;, print,

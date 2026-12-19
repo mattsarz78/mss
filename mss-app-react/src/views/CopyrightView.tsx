@@ -3,6 +3,7 @@ import { LazyAdsByGoogle, LazyCopyrightLink } from '#shared/lazyIndex.tsx';
 import { addMetaTags } from '#utils/index.mjs';
 import React, { Suspense, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import styles from './CopyrightView.module.css';
 
 const CopyrightView: React.FC = () => {
   const title = 'Website Copyright and Usage';
@@ -16,30 +17,31 @@ const CopyrightView: React.FC = () => {
     <>
       <main ref={mainRef}>
         <div id="content">
-          <div id="Links">
-            <Link to="/"> Home </Link>
-            <br />
-          </div>
-          <div>
+          <h1 className={styles.visuallyHidden}>{title}</h1>
+          <nav aria-label="Copyright page links">
+            <ul className={styles.list}>
+              <li>
+                <Link to="/">Home</Link>
+              </li>
+            </ul>
+          </nav>
+          <div className={styles.content}>
             <p>Copyright © 2005 MattSarzSports.com</p>
+            <h2>Credit</h2>
             <p>
-              <strong>Credit</strong>
+              This document was created using a Contractology template available at{' '}
+              <cite>
+                <a href="http://www.freenetlaw.com">FreeNetLaw.com</a>
+              </cite>
+              .
             </p>
-            <p>
-              This document was created using a Contractology template available at
-              <a href="http://www.freenetlaw.com"> FreeNetLaw.com. </a>
-            </p>
-            <p>
-              <strong>Ownership of copyright</strong>
-            </p>
+            <h2>Ownership of copyright</h2>
             <p>
               The copyright in this website and the material on this website (including without limitation the text,
               computer code, artwork, photographs, images, music, audio material, video material and audio-visual
               material on this website) is owned by MattSarzSports.com.
             </p>
-            <p>
-              <strong>Copyright license</strong>
-            </p>
+            <h2>Copyright license</h2>
             <p>MattSarzSports.com grants to you a worldwide non-exclusive royalty-free revocable license to:</p>
             <ul>
               <li>
@@ -59,37 +61,33 @@ const CopyrightView: React.FC = () => {
               redistribute, broadcast, rebroadcast or show or play in public this website or the material on this
               website (in any form or media) without MattSarzSports.com&apos;s prior written permission.
             </p>
-            <p>
-              <strong>Data mining</strong>
-            </p>
+            <h2>Data mining</h2>
             <p>The automated and/or systematic collection of data from this website is prohibited.</p>
-            <p>
-              <strong>Permissions</strong>
-            </p>
-            <p>
-              You may request permission to use the copyright materials on this website by writing to
-              <a href="mailto:footballsked@gmail.com">footballsked@@gmail.com</a>.
-            </p>
-            <p>
-              <strong>Enforcement of copyright</strong>
-            </p>
+            <h2>Permissions</h2>
+            <p>You may request permission to use the copyright materials on this website by writing to:</p>
+            <address className={styles.address}>
+              <a href="mailto:footballsked@gmail.com">footballsked@gmail.com</a>
+            </address>
+            <h2>Enforcement of copyright</h2>
             <p>
               MattSarzSports.com takes the protection of its copyright very seriously. If MattSarzSports.com discovers
               that you have used its copyright materials in contravention of the license above, MattSarzSports.com may
               bring legal proceedings against you seeking monetary damages and an injunction to stop you using those
               materials. You could also be ordered to pay legal costs. If you become aware of any use of
-              MattSarzSports.com&apos;s copyright materials that contravenes or may contravene the license above, please
-              report this by email to
-              <a href="mailto:footballsked@gmail.com">footballsked@@gmail.com</a>.
+              MattSarzSports.com&apos;s copyright materials that contravenes or may contravene the license above,
+              please report this by email:
             </p>
-            <p>
-              <strong>Infringing material</strong>
-            </p>
+            <address className={styles.address}>
+              <a href="mailto:footballsked@gmail.com">footballsked@gmail.com</a>
+            </address>
+            <h2>Infringing material</h2>
             <p>
               If you become aware of any material on the website that you believe infringes your or any other
-              person&apos;s copyright, please report this by email to
-              <a href="mailto:footballsked@gmail.com">footballsked@@gmail.com</a>.
+              person&apos;s copyright, please report this by email:
             </p>
+            <address className={styles.address}>
+              <a href="mailto:footballsked@gmail.com">footballsked@gmail.com</a>
+            </address>
           </div>
         </div>
 

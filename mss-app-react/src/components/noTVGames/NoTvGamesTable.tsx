@@ -16,10 +16,11 @@ const NoTvGamesTable: React.FC<NoTvGamesTableProps> = ({ noTvGamesForDate, noTvD
 
   return (
     <div>
-      <h3>
+      <h2 className={styles.dateHeading}>
         <time dateTime={noTvDate}>{formattedDate}</time>
-      </h3>
+      </h2>
       <table className={styles.noTVTable}>
+        <caption className={styles.caption}>Non-televised games for {formattedDate}</caption>
         <thead>
           <tr className={styles.header}>
             <th scope="col">Game</th>

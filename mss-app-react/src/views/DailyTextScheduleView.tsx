@@ -45,23 +45,22 @@ const DailyTvTextGamesView: React.FC = () => {
       {/* Main Content Layout Block */}
       {dailyTvGameResult && (
         <>
-          <nav role="navigation" className={`${styles.navbar} DONTPrint`}>
+          <nav aria-label="Daily text schedule navigation" className={`${styles.navbar} DONTPrint`}>
             <div className={styles.container}>
-              <div className={styles.flexContainerRow}>
-                <div className={styles.flexRow}>
+              <ul className={`${styles.flexContainer} ${styles.primaryNavList} ${styles.navList}`}>
+                <li className={styles.flexRow}>
                   <Link to="/">Home</Link>
-                </div>
-                <div className={styles.flexRow}>
+                </li>
+                <li className={styles.flexRow}>
                   <Link to={`/season/${sport}/${season}`}>Season Home</Link>
-                </div>
-                <div className={styles.flexRow}>
+                </li>
+                <li className={styles.flexRow}>
                   <Link className="DONTPrint" to={`/schedule/${sport}/daily`}>
                     Daily Schedule
                   </Link>
-                </div>
-              </div>
-              <br />
-              <p id="TextNav" className={`${styles.pad} DONTPrint`}>
+                </li>
+              </ul>
+              <p id="TextNav" className={`${styles.textNav} DONTPrint`}>
                 <button
                   id="ClearAll"
                   type="button"
@@ -84,6 +83,7 @@ const DailyTvTextGamesView: React.FC = () => {
           <WeekTextBase
             ref={tableRef}
             season={paramYear}
+            isDaily
             tvGames={dailyTvGameResult.dailyTvGames.tvGames}
             isBowlWeek={false}
             isMbkPostseason={false}

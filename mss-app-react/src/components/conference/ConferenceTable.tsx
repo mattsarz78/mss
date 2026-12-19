@@ -27,6 +27,7 @@ const ConferenceTable: React.FC<ConferenceTableProps> = ({ games }) => {
 
   return (
     <table className={styles.noTVTable}>
+      <caption className={styles.caption}>Conference television schedule</caption>
       <thead>
         <tr className={styles.header}>
           <th scope="col">Game</th>

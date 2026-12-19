@@ -56,6 +56,12 @@
   flex-direction: column;
 }
 
+.navList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
 /* Tablet / Desktop Overrides */
 @media all and (min-width: 641px) {
   .filters {

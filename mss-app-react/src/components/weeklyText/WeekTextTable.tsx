@@ -45,9 +45,12 @@ const WeekTextTable = forwardRef<WeekTextTableHandle, WeekTextTableProps>(
     return (
       <div id="WeekTextGames">
         <table className={`${styles.tableborder} ${styles.rowStyle} DOPrint`}>
+          <caption className={styles.caption}>Text-only television schedule</caption>
           <thead>
             <tr className="DOPrint">
-              <th scope="col" />
+              <th scope="col">
+                <span className={styles.visuallyHidden}>Select for printing</span>
+              </th>
               <th scope="col">Game</th>
               <th scope="col">Network</th>
               {shouldShowPpvHeader && <th scope="col">PPV</th>}
@@ -70,7 +73,14 @@ const WeekTextTable = forwardRef<WeekTextTableHandle, WeekTextTableProps>(
                       className="checkBoxRow"
                       type="checkbox"
                       checked={isChecked}
-                      aria-label="Select this game?"
+                      aria-label={`Select ${[
+                        tvGame.gameTitle,
+                        tvGame.visitingTeam?.length && tvGame.homeTeam?.length
+                          ? `${tvGame.visitingTeam.join(' / ')} at ${tvGame.homeTeam.join(' / ')}`
+                          : null
+                      ]
+                        .filter(Boolean)
+                        .join(' - ') || 'game'} for printing`}
                       onChange={() => handleCheckboxChange(index)}
                     />
                   </td>

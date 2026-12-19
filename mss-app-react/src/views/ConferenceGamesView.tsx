@@ -62,20 +62,20 @@ const ConferenceGamesView: React.FC = () => {
     <>
       {result && seasonResult && (
         <>
-          <nav role="navigation" className={`${styles.navbar} DONTPrint`}>
+          <nav aria-label="Conference schedule navigation" className={`${styles.navbar} DONTPrint`}>
             <div className={styles.container}>
-              <div className={styles.flexContainer}>
-                <div>
+              <ul className={`${styles.flexContainer} ${styles.navList}`}>
+                <li>
                   <Link className={styles.flexRow} to="/">
                     Home
                   </Link>
-                </div>
-                <div>
+                </li>
+                <li>
                   <Link className={styles.flexRow} to={`/season/football/${year}`}>
                     Season Home
                   </Link>
-                </div>
-                <div>
+                </li>
+                <li>
                   {seasonResult.seasonData?.flexScheduleLink && (
                     <Link
                       className={styles.flexRow}
@@ -85,16 +85,17 @@ const ConferenceGamesView: React.FC = () => {
                       Available TV Windows
                     </Link>
                   )}
-                </div>
-              </div>
+                </li>
+              </ul>
             </div>
           </nav>
 
           <main ref={mainRef} className={styles.mainContainer}>
             <div id="head">
-              <p>
+              <h1 className={styles.title}>
                 {cased} Broadcast Schedule
-                <br />
+              </h1>
+              <p>
                 <strong>All start times displayed are based on your device&apos;s location.</strong>
               </p>
               <p>

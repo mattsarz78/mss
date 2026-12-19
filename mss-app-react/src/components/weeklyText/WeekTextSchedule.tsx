@@ -39,6 +39,7 @@ const WeekTextSchedule: React.FC<WeekTextScheduleProps> = ({ week, sport, paramY
 
   const isLoading = seasonContentsLoading || tvGameLoading;
   const isError = seasonContentsError || tvGameError;
+  const navbarClass = isMbkPostseason ? styles.mbkHeight : isBowlWeek ? styles.bowlHeight : styles.navbarHeight;
 
   if (isError) {
     return (
@@ -60,44 +61,42 @@ const WeekTextSchedule: React.FC<WeekTextScheduleProps> = ({ week, sport, paramY
 
   return (
     <main ref={mainRef as React.RefObject<HTMLMapElement | null>}>
-      <nav role="navigation" className={`${styles.navbar} DONTPrint`}>
+      <nav aria-label="Weekly text schedule navigation" className={`${styles.navbar} ${navbarClass} DONTPrint`}>
         <div className={styles.container}>
-          <div className={styles.flexContainer}>
-            <div className={styles.flexRow}>
+          <ul className={`${styles.flexContainer} ${styles.primaryNavList} ${styles.navList}`}>
+            <li className={styles.flexRow}>
               <Link to="/">Home</Link>
-            </div>
-            <div className={styles.flexRow}>
+            </li>
+            <li className={styles.flexRow}>
               <Link to={`/season/${sport}/${paramYear}`}>Season Home</Link>
-            </div>
-            <div className={styles.flexRow}>
+            </li>
+            <li className={styles.flexRow}>
               <Link className="DONTPrint" to={`/schedule/${sport}/${paramYear}/${week}`}>
                 Weekly Schedule
               </Link>
-            </div>
-          </div>
+            </li>
+          </ul>
 
           {!isMbkPostseason && !isBowlWeek && (
-            <div className={`${styles.flexContainerRow} ${styles.pad}`}>
+            <ul className={`${styles.flexContainerRow} ${styles.pad} ${styles.weekNavRow} ${styles.navList}`}>
               {isWeekOne ? (
-                <div className={styles.flexRowLeft}>
+                <li className={styles.flexRowLeft}>
                   <Link to={`/schedule/${sport}/${paramYear}/${nextWeek}/text`}>Next Week</Link>
-                </div>
+                </li>
               ) : (
                 <>
-                  <div className={styles.flexRowLeft}>
+                  <li className={styles.flexRowLeft}>
                     <Link to={`/schedule/${sport}/${paramYear}/${previousWeek}/text`}>Previous Week</Link>
-                  </div>
+                  </li>
                   {!isNextWeekMbkPostseason && !isNextWeekBowlWeek && (
-                    <div className={styles.flexRowRight}>
+                    <li className={styles.flexRowRight}>
                       <Link to={`/schedule/${sport}/${paramYear}/${nextWeek}/text`}>Next Week</Link>
-                    </div>
+                    </li>
                   )}
                 </>
               )}
-              <br className={styles.mobilehide} />
-            </div>
+            </ul>
           )}
-          <br />
 
           <p id="TextNav" className={`${styles.TextNav} DONTPrint`}>
             <button

@@ -45,6 +45,14 @@
   padding: 5px 0;
 }
 
+.weekNavRow.navList {
+  margin-bottom: 16px;
+}
+
+.secondaryNavList.navList {
+  margin-bottom: 16px;
+}
+
 .loadingContainer,
 .errorContainer {
   min-height: 200px;
@@ -68,6 +76,12 @@
   flex-direction: column;
 }
 
+.navList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
 .flexContainerRow {
   display: flex;
   flex-direction: row;
@@ -89,6 +103,14 @@
 }
 
 @media only screen and (max-width: 640px) {
+  .weekNavRow.navList {
+    margin-bottom: 8px;
+  }
+
+  .secondaryNavList.navList {
+    margin-bottom: 8px;
+  }
+
   .mbkHeight,
   .bowlHeight {
     height: 39.5px;

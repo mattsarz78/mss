@@ -40,19 +40,16 @@ const TvWindowsView: React.FC = () => {
   return (
     <>
       {/* 1. Navigation Header Parity */}
-      <nav role="navigation" className={`${styles.navbar} DONTPrint`}>
+      <nav aria-label="TV windows navigation" className={`${styles.navbar} DONTPrint`}>
         <div className={styles.container}>
-          <div className={styles['flex-container']}>
-            <div>
+          <ul className={`${styles.flexContainer} ${styles.navList}`}>
+            <li>
               <Link to="/">Home</Link>
-            </div>
-            <div>
-              <br />
-            </div>
-            <div>
+            </li>
+            <li>
               <Link to={`/season/football/${year}`}>Season Home</Link>
-            </div>
-          </div>
+            </li>
+          </ul>
         </div>
       </nav>
 

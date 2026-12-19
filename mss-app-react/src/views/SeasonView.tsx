@@ -35,21 +35,18 @@ const SeasonView: React.FC = () => {
 
   return (
     <>
-      <nav role="navigation" className={`${styles.navbar} DONTPrint`}>
+      <nav aria-label="Season page navigation" className={`${styles.navbar} DONTPrint`}>
         <div className={styles.container}>
-          <div className={styles.flexContainer}>
-            <div>
+          <ul className={`${styles.flexContainer} ${styles.navList}`}>
+            <li>
               <Link to="/">Home</Link>
-            </div>
-            <div>
-              <br />
-            </div>
-          </div>
+            </li>
+          </ul>
         </div>
       </nav>
 
       <main ref={mainRef} className={styles.mainContent}>
-        <p>{title}</p>
+        <h1 className={styles.title}>{title}</h1>
 
         {error && <div className={styles.errorContainer}>Got a problem. Let Matt know.</div>}
 
@@ -77,12 +74,12 @@ const SeasonView: React.FC = () => {
         )}
 
         <div className={styles.inlineBlock}>
-          <p>
-            <span id="Label9"> Got a question, complaint, comment or know a game not listed here? </span>
+          <span>Got a question, complaint, comment or know a game not listed here? </span>
+          <address className={styles.address}>
             <a id="HyperLink32" href="mailto:footballsked@gmail.com">
               Send it here
             </a>
-          </p>
+          </address>
         </div>
 
         <Suspense fallback={null}>

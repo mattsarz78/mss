@@ -86,57 +86,55 @@ const WeekSchedule: React.FC<WeekScheduleProps> = ({ week, sport, paramYear }) =
     <div>
       {/* Navigation Layout - Displays when data payloads resolve successfully */}
       {seasonContentsResult && tvGameResult && (
-        <nav role="navigation" className={`${styles.navbar} DONTPrint ${navbarClass}`}>
+        <nav aria-label="Weekly schedule navigation" className={`${styles.navbar} DONTPrint ${navbarClass}`}>
           <div className={styles.container}>
-            <div className={styles.flexContainer}>
-              <div className={styles.flexRow}>
+            <ul className={`${styles.flexContainer} ${styles.navList}`}>
+              <li className={styles.flexRow}>
                 <Link to="/">Home</Link>
-              </div>
-              <div className={styles.flexRow}>
+              </li>
+              <li className={styles.flexRow}>
                 <Link to={`/season/${sport}/${paramYear}`}>Season Home</Link>
-              </div>
+              </li>
               {gamesToday && (
-                <div className={styles.flexRow}>
-                  <Link to={`/schedule/${sport}/daily`}>Today&apos;s Schedule </Link>
-                </div>
+                <li className={styles.flexRow}>
+                  <Link to={`/schedule/${sport}/daily`}>Today&apos;s Schedule</Link>
+                </li>
               )}
-            </div>
+            </ul>
 
-            <div className={styles.flexContainer}>
+            <ul className={`${styles.flexContainer} ${styles.navList} ${styles.secondaryNavList}`}>
               {seasonContentsResult.seasonContents?.flexScheduleLink && (
-                <div className={styles.flexRow}>
+                <li className={styles.flexRow}>
                   <Link to={`/tv-windows/${paramYear}`} target="_blank" rel="noopener">
                     Available TV Windows
                   </Link>
-                </div>
+                </li>
               )}
-              <div className={styles.flexRow}>
+              <li className={styles.flexRow}>
                 <Link to={`/schedule/${sport}/${paramYear}/${week}/text`}>Customizable Text-Only Page</Link>
-              </div>
-            </div>
+              </li>
+            </ul>
 
             {!isMbkPostseason && !isBowlWeek && (
-              <div className={`${styles.flexContainerRow} ${styles.pad}`}>
+              <ul className={`${styles.flexContainerRow} ${styles.pad} ${styles.weekNavRow} ${styles.navList}`}>
                 {isWeekOne ? (
-                  <div className={styles.flexRowLeft}>
+                  <li className={styles.flexRowLeft}>
                     <Link to={`/schedule/${sport}/${paramYear}/${nextWeek}`}>Next Week</Link>
-                  </div>
+                  </li>
                 ) : (
                   <>
-                    <div className={styles.flexRowLeft}>
+                    <li className={styles.flexRowLeft}>
                       <Link to={`/schedule/${sport}/${paramYear}/${previousWeek}`}>Previous Week</Link>
-                    </div>
+                    </li>
                     {!isNextWeekMbkPostseason && !isNextWeekBowlWeek && (
-                      <div className={styles.flexRowRight}>
+                      <li className={styles.flexRowRight}>
                         <Link to={`/schedule/${sport}/${paramYear}/${nextWeek}`}>Next Week </Link>
-                      </div>
+                      </li>
                     )}
                   </>
                 )}
-                <br className={styles.mobilehide} />
-              </div>
+              </ul>
             )}
-            <br />
 
             {tvGameResult && (
               <div className={styles.filters}>

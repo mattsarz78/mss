@@ -37,38 +37,49 @@ const HomeView: React.FC = () => {
   return (
     <>
       <main ref={mainRef} className={styles.main}>
+        <h1 className={styles.visuallyHidden}>{title}</h1>
         <div>
           <img className={styles.imgtitle} src="/images/logo.webp" alt="Matt's College Sports" />
-          <br />
         </div>
         <div className={styles.content}>
           <div className={styles.links}>
-            <Link to="/season/football/2026"> 2026 Football </Link>
-            <br />
-            <Link to="/season/basketball/2026-27"> 2026-27 Men&apos;s Basketball </Link>
-            <br />
-            <br />
-            <Link to="/season/football/2025"> 2025 Football </Link>
-            <br />
-            <Link to="/season/basketball/2025-26"> 2025-26 Men&apos;s Basketball </Link>
-            <br />
-            <br />
-            <Link to="/season/football/2024"> 2024 Football </Link>
-            <br />
-            <Link to="/season/basketball/2024-25"> 2024-25 Men&apos;s Basketball </Link>
-            <br />
-            <br />
-            <Link to="/season/football/2023"> 2023 Football </Link>
-            <br />
-            <Link to="/season/basketball/2023-24"> 2023-24 Men&apos;s Basketball </Link>
-            <br />
-            <br />
-            <Link to="/season/football/2022"> 2022 Football </Link>
-            <br />
-            <Link to="/season/basketball/2022-23"> 2022-23 Men&apos;s Basketball </Link>
-            <br />
-            <br />
-            <Link to="/archive"> Archived Seasons </Link>
+            <nav aria-label="Season links">
+              <ul className={styles.list}>
+                <li className={styles.pair}>
+                  <Link className={styles.link} to="/season/football/2026">2026 Football</Link>
+                  <Link className={styles.link} to="/season/basketball/2026-27">
+                    2026-27 Men&apos;s Basketball
+                  </Link>
+                </li>
+                <li className={styles.pair}>
+                  <Link className={styles.link} to="/season/football/2025">2025 Football</Link>
+                  <Link className={styles.link} to="/season/basketball/2025-26">
+                    2025-26 Men&apos;s Basketball
+                  </Link>
+                </li>
+                <li className={styles.pair}>
+                  <Link className={styles.link} to="/season/football/2024">2024 Football</Link>
+                  <Link className={styles.link} to="/season/basketball/2024-25">
+                    2024-25 Men&apos;s Basketball
+                  </Link>
+                </li>
+                <li className={styles.pair}>
+                  <Link className={styles.link} to="/season/football/2023">2023 Football</Link>
+                  <Link className={styles.link} to="/season/basketball/2023-24">
+                    2023-24 Men&apos;s Basketball
+                  </Link>
+                </li>
+                <li className={styles.pair}>
+                  <Link className={styles.link} to="/season/football/2022">2022 Football</Link>
+                  <Link className={styles.link} to="/season/basketball/2022-23">
+                    2022-23 Men&apos;s Basketball
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/archive">Archived Seasons</Link>
+                </li>
+              </ul>
+            </nav>
             <p>
               Check out my{' '}
               <a href="http://mattsarzsports.blogspot.com/" target="_blank" rel="noopener noreferrer">
@@ -103,10 +114,12 @@ const HomeView: React.FC = () => {
           />
         </a>
 
-        <p>
+        <div className={styles.contact}>
           Got a question, complaint, comment or know a game not listed here?{' '}
-          <a href="mailto:footballsked@gmail.com"> Send it here </a>
-        </p>
+          <address className={styles.address}>
+            <a href="mailto:footballsked@gmail.com">Send it here</a>
+          </address>
+        </div>
         <Suspense fallback={null}>
           <LazyAdsByGoogle />
           <LazyCopyrightLink />

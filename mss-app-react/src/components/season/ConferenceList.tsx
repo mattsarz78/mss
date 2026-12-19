@@ -2,6 +2,7 @@ import conferenceCasingData from '#data/conferenceCasing.json' with { type: 'jso
 import type { ConferenceCasing } from '#data/exportTypes.mjs';
 import React, { useMemo } from 'react';
 import { Link } from 'react-router-dom';
+import styles from './ConferenceList.module.css';
 
 interface ConferenceListProps {
   conferenceList: string;
@@ -63,17 +64,20 @@ const ConferenceList: React.FC<ConferenceListProps> = ({ conferenceList, year })
       <p>
         <span>By Conference</span>
       </p>
-      {conferenceLinks.map((conference) => {
-        // Safe guard check just in case lookup returns undefined
-        if (!conference.link) return null;
+      <nav aria-label="By conference">
+        <ul className={styles.list}>
+          {conferenceLinks.map((conference) => {
+            // Safe guard check just in case lookup returns undefined
+            if (!conference.link) return null;
 
-        return (
-          <div key={conference.key}>
-            <Link to={`/contract/${conference.link.slug}/${year}`}>{conference.link.cased}</Link>
-            <br />
-          </div>
-        );
-      })}
+            return (
+              <li key={conference.key}>
+                <Link to={`/contract/${conference.link.slug}/${year}`}>{conference.link.cased}</Link>
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
     </div>
   );
 };

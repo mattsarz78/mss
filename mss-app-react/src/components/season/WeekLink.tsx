@@ -7,14 +7,14 @@ interface WeekLinkProps {
   sport: string;
   linkText: React.ReactNode;
   year: string;
+  className?: string;
 }
 
-const WeekLink: React.FC<WeekLinkProps> = ({ content, sport, linkText, year }) => {
+const WeekLink: React.FC<WeekLinkProps> = ({ content, sport, linkText, year, className }) => {
   return (
-    <>
+    <li className={className}>
       <Link to={`/schedule/${sport}/${year}/${content.week}`}>{linkText}</Link>
-      <br />
-    </>
+    </li>
   );
 };
 

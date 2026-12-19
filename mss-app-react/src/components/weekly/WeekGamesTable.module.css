@@ -12,6 +12,23 @@
   text-align: center;
 }
 
+.dateHeading {
+  margin: 0.5em 0;
+  font-size: 1.17em;
+}
+
+.caption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 .noTVTable {
   background-color: #fff;
   border-color: #fff;

@@ -12,6 +12,47 @@
   display: inline;
 }
 
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pair {
+  margin-bottom: 12px;
+}
+
+.link {
+  display: block;
+}
+
+.address {
+  display: inline;
+  margin: 0;
+  font-style: normal;
+}
+
+.twitter {
+  width: 139px;
+  text-align: left;
+}
+
+.contact {
+  margin-top: 16px;
+}
+
 .facebook {
   border: 0;
   overflow: hidden;
@@ -50,10 +91,6 @@
   .links,
   .content {
     height: 280px;
-  }
-
-  .twitter {
-    width: 100%;
   }
 
   .main {

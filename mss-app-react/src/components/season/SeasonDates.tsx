@@ -2,6 +2,7 @@ import type { WeekInfo } from '#/graphQl.mjs';
 import { WeekLink } from '#season/index.tsx';
 import { DateTime } from 'luxon';
 import React, { useMemo } from 'react';
+import styles from './SeasonDates.module.css';
 
 interface SeasonDatesProps {
   contents: WeekInfo[];
@@ -63,62 +64,66 @@ const SeasonDates: React.FC<SeasonDatesProps> = ({ contents, sport, paramYear, h
 
   if (sport === 'football') {
     return (
-      <div>
-        {contents.map((content) => (
-          <WeekLink
-            key={`${content.week}-${content.startDate}`}
-            year={paramYear}
-            sport={sport}
-            content={content}
-            linkText={getLinkText(content)}
-          />
-        ))}
-      </div>
+      <nav aria-label="Football schedule weeks">
+        <ul className={styles.list}>
+          {contents.map((content) => (
+            <WeekLink
+              key={`${content.week}-${content.startDate}`}
+              year={paramYear}
+              sport={sport}
+              content={content}
+              linkText={getLinkText(content)}
+            />
+          ))}
+        </ul>
+      </nav>
     );
   }
 
   if (sport === 'basketball' && hasBasketballPostseason) {
     return (
-      <div>
-        {filteredContents.map((content) => (
-          <WeekLink
-            key={`${content.week}-${content.startDate}`}
-            sport={sport}
-            content={content}
-            year={paramYear}
-            linkText={formatDateRangeText(content)}
-          />
-        ))}
+      <nav aria-label="Basketball schedule weeks">
+        <ul className={styles.list}>
+          {filteredContents.map((content) => (
+            <WeekLink
+              key={`${content.week}-${content.startDate}`}
+              sport={sport}
+              content={content}
+              year={paramYear}
+              linkText={formatDateRangeText(content)}
+            />
+          ))}
 
-        {postseasonContents.length > 0 && (
-          <p>
-            {postseasonContents.map((content) => (
+          {postseasonContents.length > 0 &&
+            postseasonContents.map((content, index) => (
               <WeekLink
                 key={`${content.week}-${content.startDate}`}
                 sport={sport}
                 year={paramYear}
                 content={content}
                 linkText={getPostseasonLinkText(content)}
+                className={index === 0 ? styles.postseasonStart : undefined}
               />
             ))}
-          </p>
-        )}
-      </div>
+        </ul>
+      </nav>
     );
   }
 
   return (
-    <div>
-      {contents.map((content) => (
-        <WeekLink
-          key={`${content.week}-${content.startDate}`}
-          sport={sport}
-          year={paramYear}
-          content={content}
-          linkText={formatDateRangeText(content)}
-        />
-      ))}
-    </div>
+    <nav aria-label="Basketball schedule weeks">
+      <ul className={styles.list}>
+        {contents.map((content) => (
+          <WeekLink
+            key={`${content.week}-${content.startDate}`}
+            sport={sport}
+            year={paramYear}
+            content={content}
+            linkText={formatDateRangeText(content)}
+          />
+        ))}
+      </ul>
+    </nav>
   );
 };
 
