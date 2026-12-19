@@ -102,7 +102,12 @@ const SeasonDates: React.FC<SeasonDatesProps> = ({ contents, sport, paramYear, h
                 year={paramYear}
                 content={content}
                 linkText={getPostseasonLinkText(content)}
-                className={index === 0 ? styles.postseasonStart : undefined}
+                className={[
+                  index === 0 ? styles.postseasonStart : '',
+                  index === postseasonContents.length - 1 ? styles.postseasonEnd : ''
+                ]
+                  .filter(Boolean)
+                  .join(' ')}
               />
             ))}
         </ul>
