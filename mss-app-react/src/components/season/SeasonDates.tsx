@@ -30,9 +30,19 @@ const SeasonDates: React.FC<SeasonDatesProps> = ({ contents, sport, paramYear, h
 
   // Reusable helper to format date ranges cleanly across templates
   const formatDateRangeText = (content: WeekInfo) => {
-    const start = DateTime.fromISO(content.startDate, { zone: 'utc' }).toFormat('MMMM dd');
-    const end = DateTime.fromISO(content.endDate, { zone: 'utc' }).toFormat('MMMM dd');
-    return `Week ${content.week.toString()} - ${start} to ${end}`;
+    const startDate = DateTime.fromISO(content.startDate, { zone: 'utc' });
+    const endDate = DateTime.fromISO(content.endDate, { zone: 'utc' });
+    const startText = startDate.toFormat('MMMM dd');
+    const endText = endDate.toFormat('MMMM dd');
+    const startIsoDate = startDate.toISODate() ?? content.startDate;
+    const endIsoDate = endDate.toISODate() ?? content.endDate;
+
+    return (
+      <>
+        Week {content.week.toString()} - <time dateTime={startIsoDate}>{startText}</time> to{' '}
+        <time dateTime={endIsoDate}>{endText}</time>
+      </>
+    );
   };
 
   const getLinkText = (content: WeekInfo) => {

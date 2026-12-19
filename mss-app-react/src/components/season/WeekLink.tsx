@@ -5,7 +5,7 @@ import { Link } from 'react-router-dom';
 interface WeekLinkProps {
   content: WeekInfo;
   sport: string;
-  linkText: string;
+  linkText: React.ReactNode;
   year: string;
 }
 

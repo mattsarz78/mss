@@ -58,6 +58,7 @@ const WeekTextTable = forwardRef<WeekTextTableHandle, WeekTextTableProps>(
             {tvGames.map((tvGame, index) => {
               const isChecked = !!checkedRows[index];
               const printClass = isChecked ? 'DOPrint' : 'DONTPrint';
+              const formattedTime = formatTime(tvGame.timeWithOffset!);
 
               const rowStyle: React.CSSProperties = { backgroundColor: isChecked ? '#CCC' : '#FFF' };
 
@@ -102,7 +103,7 @@ const WeekTextTable = forwardRef<WeekTextTableHandle, WeekTextTableProps>(
                     <td className={`${styles.tablecell} ${styles.ppvcell}`}>{tvGame.ppv === 'X' ? 'PPV' : ''}</td>
                   )}
                   <td className={`${styles.tablecell} ${styles.timecell}`}>
-                    {formatTime(tvGame.timeWithOffset!) === 'TBA' ? (
+                    {formattedTime === 'TBA' ? (
                       <>
                         <span />
                         {parseDateTime(tvGame.timeWithOffset!)
@@ -110,7 +111,9 @@ const WeekTextTable = forwardRef<WeekTextTableHandle, WeekTextTableProps>(
                           .toFormat('MM/dd/yyyy') + ' TBA'}
                       </>
                     ) : (
-                      <>{parseDateTime(tvGame.timeWithOffset!).toLocal().toFormat('MM/dd/yyyy t')}</>
+                      <time dateTime={tvGame.timeWithOffset}>
+                        {parseDateTime(tvGame.timeWithOffset!).toLocal().toFormat('MM/dd/yyyy t')}
+                      </time>
                     )}
                   </td>
                 </tr>

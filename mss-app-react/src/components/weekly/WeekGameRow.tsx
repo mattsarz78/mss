@@ -11,6 +11,7 @@ interface WeekGameRowProps {
 const WeekGameRow: React.FC<WeekGameRowProps> = ({ tvGame, showPPVColumn }) => {
   const visitingTeam = tvGame.visitingTeam ?? [];
   const homeTeam = tvGame.homeTeam ?? [];
+  const formattedTime = formatTime(tvGame.timeWithOffset!);
 
   const hasVisitingTeams = visitingTeam.length > 0 && visitingTeam[0] !== '';
   const isStandardMatchup = visitingTeam.length === 1 && homeTeam.length === 1 && visitingTeam[0] !== '';
@@ -49,7 +50,13 @@ const WeekGameRow: React.FC<WeekGameRowProps> = ({ tvGame, showPPVColumn }) => {
         <td className={styles.ppv} dangerouslySetInnerHTML={{ __html: sanitizeHtml(tvGame.ppv ?? '') }} />
       )}
 
-      <td className={styles.time}>{formatTime(tvGame.timeWithOffset!)}</td>
+      <td className={styles.time}>
+        {formattedTime === 'TBA' ? (
+          formattedTime
+        ) : (
+          <time dateTime={tvGame.timeWithOffset}>{formattedTime}</time>
+        )}
+      </td>
     </>
   );
 };

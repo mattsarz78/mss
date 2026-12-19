@@ -72,7 +72,11 @@ const ConferenceTable: React.FC<ConferenceTableProps> = ({ games }) => {
                 <br />
                 {formattedTime.date}
                 <br />
-                {formattedTime.time}
+                {formattedTime.time === 'TBA' ? (
+                  formattedTime.time
+                ) : (
+                  <time dateTime={game.timeWithOffset}>{formattedTime.time}</time>
+                )}
               </td>
             </tr>
           );
